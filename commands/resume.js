@@ -17,7 +17,7 @@ async function pdf(parsed) {
      const html = renderResume(parsed);
      const baseCss = await loadResumeCss();
      const fontHref =
-          'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap';
+          'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap';
 
      const iframe = document.createElement('iframe');
      iframe.setAttribute('aria-hidden', 'true');
@@ -61,7 +61,7 @@ async function pdf(parsed) {
 <html>
 <head>
      <meta charset="UTF-8">
-     <title>Akshansh Kumar — Resume</title>
+     <title>Akshansh Kumar - Resume</title>
      <link rel="stylesheet" href="${fontHref}">
      <style>${baseCss}</style>
      <style>

@@ -29,9 +29,13 @@ assert.doesNotMatch(index, /<form class="prompt-form"[^]*<span class="gt">/);
 assert.doesNotMatch(index, /animate attributeName/);
 assert.match(index, /<span class="shell-pill">online<\/span>/);
 assert.doesNotMatch(shell, /Terminal portfolio/);
+assert.match(index, /<title>Akshansh — terminal<\/title>/);
 assert.match(index, /rel="icon" type="image\/svg\+xml"/);
-assert.match(css, /width:\s*min\(1440px,\s*calc\(100vw - 24px\)\)/);
-assert.match(css, /height:\s*min\(920px,\s*calc\(100vh - 24px\)\)/);
+assert.doesNotMatch(index, /✦/);
+assert.match(index, /<text[^>]+>\$_<\/text>/);
+assert.match(css, /width:\s*100vw/);
+assert.match(css, /height:\s*100dvh/);
+assert.match(css, /border-radius:\s*0/);
 assert.match(css, /\.resume-tui/);
 assert.match(css, /\.resume-project/);
 

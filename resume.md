@@ -11,7 +11,7 @@ portfolio: akshanshkmr.github.io
 
 # Summary
 
-Senior Software Engineer with 6+ years of experience at D. E. Shaw building high-throughput, high-reliability systems for the firm's global Risk division. Work primarily spans performance attribution, risk limits, reporting, and Risk GenAI initiatives, including natural-language querying over risk data. Direct owner of core performance attribution workflows used in hedging and portfolio-risk decisions, with a track record of scaling developer platforms, enterprise AI pipelines, and cross-functional tools in high-stakes financial environments.
+Senior Software Engineer with 6+ years of experience at D. E. Shaw building high-throughput, high-reliability systems for the firm's global Risk division. Work primarily spans performance attribution, risk limits, reporting, and Risk GenAI initiatives, including natural-language querying over actual risk data for risk analysts. Direct owner of core performance attribution workflows used in hedging and portfolio-risk decisions, with a track record of scaling developer platforms, enterprise AI pipelines, and cross-functional tools in high-stakes financial environments.
 
 # Skills
 
@@ -26,7 +26,7 @@ Senior Software Engineer with 6+ years of experience at D. E. Shaw building high
 ## Senior Member, Tech | D. E. Shaw India Pvt. Ltd. · Gurugram, India | Aug 2020 – Present
 
 ### Risk GenAI & Natural-Language Data Access
-Designed and engineered Risk GenAI initiatives that make risk data and internal engineering knowledge accessible through natural-language query flows. Built RAG-based retrieval over the Risk team's 100k+ LOC codebase using FAISS, semantic search, and private-cloud LLM integrations. Implemented hierarchical query routing that directs questions to relevant modular namespaces rather than a monolithic index, reducing hallucination rates by 45% and improving answer accuracy.
+Designed and engineered Risk GenAI initiatives that help risk analysts query actual risk data through natural language, alongside internal engineering knowledge discovery. Built RAG-based retrieval over the Risk team's 100k+ LOC codebase using FAISS, semantic search, and private-cloud LLM integrations. Implemented hierarchical query routing that directs questions to relevant modular namespaces rather than a monolithic index, reducing hallucination rates by 45% and improving answer accuracy.
 
 ### Performance Attribution, Risk Limits & Reporting
 Architected automated, high-throughput validation and reporting workflows for the firm's core performance attribution systems. Built evaluators for PnL, risk exposures, risk-limit checks, and derived statistics across multi-billion dollar portfolios, verifying schema compliance and flagging statistical anomalies using dynamic historical sigma thresholds. Built automated root-cause isolation that drills down from portfolio aggregations to raw position mutations, cutting quant/ops manual debugging cycles by 50%.

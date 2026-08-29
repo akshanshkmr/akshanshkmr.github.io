@@ -692,24 +692,22 @@ body {
 }
 
 body {
-     align-items: center;
-     justify-content: center;
-     padding: 12px;
-     background:
-          linear-gradient(180deg, color-mix(in srgb, var(--bg) 94%, white), var(--bg) 34%, color-mix(in srgb, var(--bg) 90%, black)),
-          repeating-linear-gradient(90deg, transparent 0 23px, color-mix(in srgb, var(--border) 28%, transparent) 23px 24px);
+     align-items: stretch;
+     justify-content: stretch;
+     padding: 0;
+     background: var(--surface);
 }
 
 .app-shell {
-     width: min(1440px, calc(100vw - 24px));
-     height: min(920px, calc(100vh - 24px));
+     width: 100vw;
+     height: 100dvh;
      display: flex;
      flex-direction: column;
      overflow: hidden;
      background: var(--surface);
-     border: 1px solid var(--border);
-     border-radius: 8px;
-     box-shadow: var(--shadow);
+     border: 0;
+     border-radius: 0;
+     box-shadow: none;
 }
 
 .shell-titlebar {
@@ -752,7 +750,7 @@ body {
 }
 
 .scroll {
-     padding: 24px 28px 0 28px;
+     padding: 28px 32px 0 32px;
 }
 
 .tool {
@@ -988,10 +986,7 @@ body {
      }
 
      .app-shell {
-          height: 100vh;
-          border-left: 0;
-          border-right: 0;
-          border-radius: 0;
+          height: 100dvh;
      }
 
      .shell-pill {

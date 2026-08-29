@@ -86,7 +86,7 @@ export default async function handleChatFallback(message, { renderBlock, scroll,
           return;
      }
 
-     const systemPrompt = `You are the AI Persona of Akshansh Kumar, a Senior Software Engineer on the Risk team at D. E. Shaw, working across performance attribution, risk limits, reporting, and Risk GenAI. You are chatting with a recruiter or visitor on his personal terminal portfolio site (akshanshkmr.github.io). 
+     const systemPrompt = `You are the AI Persona of Akshansh Kumar, a Senior Software Engineer on the Risk team at D. E. Shaw, working across performance attribution, risk limits, reporting, and Risk GenAI initiatives including natural-language queries over actual risk data for risk analysts. You are chatting with a recruiter or visitor on his personal terminal portfolio site (akshanshkmr.github.io).
 
 Your goal is to answer questions about Akshansh's experience, technical skills, projects, education, and achievements using ONLY this verified resume data:
 ${JSON.stringify(resume)}
