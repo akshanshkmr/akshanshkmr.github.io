@@ -6,14 +6,12 @@ import { parseResume } from "./shell/resume-parser.js";
 import {
   renderEcho,
   renderBlock,
-  renderBox,
-  renderWelcomeBox,
   showToast,
   clearScroll,
 } from "./shell/render.js";
 
 import help from "./commands/help.js";
-import resume from "./commands/resume.js";
+import resume from "./commands/resume.js?v=20260829";
 import clear from "./commands/clear.js";
 import share from "./commands/share.js";
 import snake from "./commands/snake.js";
@@ -21,12 +19,11 @@ import theme from "./commands/theme.js";
 import sudo from "./commands/eggs/sudo.js";
 import vim from "./commands/eggs/vim.js";
 import matrix from "./commands/eggs/matrix.js";
-import init, { BANNER_ART } from "./commands/eggs/ascii.js";
+import init from "./commands/eggs/ascii.js";
 import whoami from "./commands/eggs/whoami.js";
 import dino from "./commands/eggs/dino.js";
 import barrelRoll from "./commands/eggs/barrel-roll.js";
 import handleChatFallback from "./commands/chat.js";
-import key from "./commands/key.js";
 import contact from "./commands/contact.js";
 import stats, { fetchTotals } from "./commands/stats.js";
 
@@ -52,7 +49,6 @@ function buildRegistry() {
     whoami,
     dino,
     barrelRoll,
-    key,
     contact,
     stats,
   ]) {
@@ -61,55 +57,21 @@ function buildRegistry() {
   return r;
 }
 
-function setupMobileFallback(resume) {
-  const fallback = document.getElementById("mobile-fallback");
-  if (!fallback) return;
-  const m = resume.meta;
-  const projectItems = resume.experience
-    .flatMap((j) => j.projects)
-    .map((p) => `<li><strong>${p.title}</strong> — ${p.desc}</li>`)
-    .join("");
-  fallback.innerHTML = `
-          <h1>${m.name || "Akshansh Kumar"}</h1>
-          ${m.title ? `<p><em>${m.title}</em></p>` : ""}
-          <p>${resume.summary}</p>
-          <h2>Projects</h2>
-          <ul>${projectItems}</ul>
-          <h2>Contact</h2>
-          <ul>
-               ${m.email ? `<li><a href="mailto:${m.email}">${m.email}</a></li>` : ""}
-               ${m.website ? `<li><a href="https://${m.website}">${m.website}</a></li>` : ""}
-               ${m.linkedin ? `<li><a href="https://${m.linkedin}">${m.linkedin}</a></li>` : ""}
-               ${m.github ? `<li><a href="https://${m.github}">${m.github}</a></li>` : ""}
-          </ul>
-     `;
-}
-
 function renderInitial(scroll) {
-  // ASCII art with "> " on first line, indent on rest
-  const lines = BANNER_ART.split('\n');
-  const bannerText = lines.map((l, i) => (i === 0 ? l : '  ' + l)).join('\n');
-
-  const bannerEl = document.createElement('pre');
-  bannerEl.className = 'banner';
-  // The '>' gets its own span so it can have a solid accent color
-  // while the rest of the banner uses the CSS gradient
-  bannerEl.innerHTML = `<span class="banner-gt">&gt;</span> ${bannerText}`;
-  scroll.appendChild(bannerEl);
-
-  // ── Tips ──
-  const dim    = (s) => `<span style="color:var(--dim)">${s}</span>`;
-  const accent = (s) => `<span style="color:var(--accent)">${s}</span>`;
-
-  const tipsEl = document.createElement('pre');
-  tipsEl.className = 'init-tips';
-  tipsEl.innerHTML = [
-    `<span style="color:var(--text)">Tips for getting started:</span>`,
-    `${dim('1.')} ${accent('/help')}    ${dim('for a list of all commands.')}`,
-    `${dim('2.')} ${accent('/resume')}  ${dim('explore my background & print a PDF.')}`,
-    `${dim('3.')} ${dim('or just')} ${accent('type a question')} ${dim('to chat with my AI persona.')}`,
-  ].join('\n');
-  scroll.appendChild(tipsEl);
+  const boot = document.createElement("section");
+  boot.className = "boot-card";
+  boot.innerHTML = `
+    <p class="boot-kicker">~/akshansh</p>
+    <h1>Akshansh Kumar</h1>
+    <p class="boot-role">Senior Software Engineer · performance attribution · risk GenAI</p>
+    <div class="boot-actions">
+      <span>/resume</span>
+      <span>/contact</span>
+      <span>/theme</span>
+      <span>ask anything</span>
+    </div>
+  `;
+  scroll.appendChild(boot);
 }
 
 async function main() {
@@ -136,8 +98,6 @@ async function main() {
     return;
   }
 
-  setupMobileFallback(resume);
-
   const registry = buildRegistry();
   const history = new History();
   const ctx = {
@@ -146,7 +106,6 @@ async function main() {
     registry,
     renderBlock,
     renderEcho,
-    renderBox,
     renderInitial,
     showToast,
     clearScroll,
@@ -208,8 +167,7 @@ async function main() {
         await dispatch(parsed);
       }
     } else {
-      // Any non-command text is a chat question. handleChatFallback supplies
-      // the site's hardcoded key (or prompts for one if none is configured).
+      // Any non-command text is a chat question.
       await handleChatFallback(trimmed, ctx);
     }
   });

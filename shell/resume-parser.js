@@ -220,10 +220,6 @@ const SECTION_RENDERERS = {
 // listing. body-col has `white-space: pre-wrap` so newlines render as line
 // breaks. `\n\n` between sections produces a visible blank line.
 
-function stripHtml(s) {
-     return String(s).replace(/<[^>]+>/g, '');
-}
-
 function tuiContact(meta) {
      const parts = [];
      if (meta.email) parts.push(`<a href="mailto:${escapeHtml(meta.email)}">${escapeHtml(meta.email)}</a>`);
@@ -236,134 +232,79 @@ function tuiContact(meta) {
 }
 
 function tuiHeader(meta) {
-     const titleLine = `${meta.name || ''} ✻ ${meta.title || ''}`;
-     
-     const parts1 = [];
-     if (meta.email) parts1.push(`<a href="mailto:${escapeHtml(meta.email)}">${escapeHtml(meta.email)}</a>`);
-     if (meta.phone) parts1.push(escapeHtml(meta.phone));
-     if (meta.location) parts1.push(escapeHtml(meta.location));
-     const contactLine1 = parts1.join(' · ');
-
-     const parts2 = [];
-     ['linkedin', 'github', 'website', 'portfolio'].forEach((k) => {
-          if (meta[k]) parts2.push(`<a href="https://${escapeHtml(meta[k])}">${escapeHtml(meta[k])}</a>`);
-     });
-     const contactLine2 = parts2.join(' · ');
-     
-     const borderDim = (s) => `<span style="color:var(--very-dim)">${s}</span>`;
-     const contentAccent = (s) => `<span style="color:var(--accent);font-weight:bold">${s}</span>`;
-     
-     const W = 79;
-     const padRightLocal = (s, n) => {
-          const clean = stripHtml(s);
-          return s + ' '.repeat(Math.max(0, n - clean.length));
-     };
-     
-     const titleFormatted = `  ${contentAccent(titleLine)}`;
-     const contactFormatted1 = `  ${contactLine1}`;
-     const contactFormatted2 = `  ${contactLine2}`;
-     
-     return [
-          borderDim('┌' + '─'.repeat(W) + '┐'),
-          borderDim('│') + padRightLocal(titleFormatted, W) + borderDim('│'),
-          borderDim('│') + padRightLocal(contactFormatted1, W) + borderDim('│'),
-          borderDim('│') + padRightLocal(contactFormatted2, W) + borderDim('│'),
-          borderDim('└' + '─'.repeat(W) + '┘')
-     ].join('\n');
+     return `
+          <header class="resume-tui-head">
+               <div>
+                    <h2>${escapeHtml(meta.name || '')}</h2>
+                    ${meta.title ? `<p>${escapeHtml(meta.title)}</p>` : ''}
+               </div>
+               <div class="resume-contact">${tuiContact(meta)}</div>
+          </header>`;
 }
 
 function sectionHead(title) {
-     const W = 79;
-     const lineLen = W - title.length - 4; // "■ " (2) + " " (1) + title
-     const bar = '─'.repeat(Math.max(2, lineLen));
-     return (
-          `<span style="color:var(--very-dim)">■ </span>` +
-          `<span style="color:var(--accent);font-weight:bold;text-transform:uppercase;letter-spacing:0.05em">${escapeHtml(title)}</span> ` +
-          `<span style="color:var(--very-dim)">${bar}</span>`
-     );
+     return `<h3 class="resume-section-title">${escapeHtml(title)}</h3>`;
 }
 
 function tuiSkills(c) {
      const rows = parseTableRows(c);
      if (!rows.length) return '';
-     
-     const widest = Math.max(...rows.map((r) => r[0].length));
-     const colWidth = Math.max(widest + 1, 24); // Safe column cell count
-     
-     const gridRows = rows
-          .map((r) => {
-               const cat = `<div style="grid-column: 1; color: var(--accent); font-weight: bold;">${escapeHtml(r[0])}</div>`;
-               const sep = `<div style="grid-column: 2; color: var(--very-dim); text-align: center;">│</div>`;
-               const items = `<div style="grid-column: 3; color: var(--text);">${escapeHtml(r[1])}</div>`;
-               return `${cat}${sep}${items}`;
-          })
-          .join('');
-          
-     return `<div style="display: grid; grid-template-columns: ${colWidth}ch 3ch 1fr; gap: 6px 0; align-items: start; margin-left: 2ch; font-family: var(--font-mono);">${gridRows}</div>`;
+     return `<dl class="resume-skills">${rows
+          .map((r) => `<dt>${escapeHtml(r[0])}</dt><dd>${escapeHtml(r[1])}</dd>`)
+          .join('')}</dl>`;
 }
 
 function tuiExp(c) {
      return parseExperience(c)
           .map((j) => {
-               const companyHeader = `<span style="color:var(--accent);font-weight:bold">${escapeHtml(j.role)}</span> <span style="color:var(--very-dim)">@</span> <span style="color:var(--text);font-weight:600">${escapeHtml(j.company)}</span>`;
-               const dateHeader = `<span style="color:var(--dim)">(${escapeHtml(j.date)})</span>`;
-               
-               const W = 79;
-               const leftLen = stripHtml(companyHeader).length;
-               const rightLen = stripHtml(dateHeader).length;
-               const spacing = ' '.repeat(Math.max(2, W - leftLen - rightLen));
-               const jobHead = `${companyHeader}${spacing}${dateHeader}`;
-               
                const projects = j.projects
-                    .map(
-                         (p) =>
-                              `<span style="color:var(--cyan)">  ⏵ ${escapeHtml(p.title)}</span>\n  <span style="color:var(--text)">${boldify(p.desc)}</span>`,
-                    )
-                    .join('\n\n');
-               return `${jobHead}\n${projects}`;
+                    .map((p) => `<article class="resume-project">
+                         <h4>${escapeHtml(p.title)}</h4>
+                         <p>${boldify(p.desc)}</p>
+                         <div class="resume-tags">${tagsFor(`${p.title} ${p.desc}`)}</div>
+                    </article>`)
+                    .join('');
+               return `<article class="resume-job">
+                    <div class="resume-job-head">
+                         <strong>${escapeHtml(j.role)}</strong>
+                         <span>${escapeHtml(j.company)}</span>
+                         <em>${escapeHtml(j.date)}</em>
+                    </div>
+                    ${projects}
+               </article>`;
           })
-          .join('\n\n' + `<span style="color:var(--very-dim)">${'· '.repeat(39)}</span>` + '\n\n');
+          .join('');
 }
 
 function tuiEdu(c) {
      return parseTableRows(c)
-          .map((r) => {
-               const degree = `<span style="color:var(--cyan);font-weight:600">${escapeHtml(r[0])}</span>`;
-               const institution = `<span style="color:var(--text)">${escapeHtml(r[1])}</span>`;
-               const date = `<span style="color:var(--dim)">(${escapeHtml(r[2] || '')})</span>`;
-               const details = r[3] ? ` <span style="color:var(--dim)">· ${escapeHtml(r[3])}</span>` : '';
-               
-               const line = `  ${degree} <span style="color:var(--very-dim)">·</span> ${institution}${details}`;
-               const W = 79;
-               const leftLen = stripHtml(line).length;
-               const rightLen = stripHtml(date).length;
-               const spacing = ' '.repeat(Math.max(2, W - leftLen - rightLen));
-               return `${line}${spacing}${date}`;
-          })
-          .join('\n');
+          .map((r) => `<li><strong>${escapeHtml(r[0])}</strong><span>${escapeHtml(r[1])}</span><em>${escapeHtml(r[2] || '')}${r[3] ? ` · ${escapeHtml(r[3])}` : ''}</em></li>`)
+          .join('');
 }
 
 function tuiAch(c) {
      return parseListItems(c)
-          .map(
-               (a) => {
-                    const icon = `<span style="color:var(--accent)">★</span>`;
-                    const text = `${icon} ${boldify(a.text)}`;
-                    const year = a.year ? `<span style="color:var(--dim)">(${escapeHtml(a.year)})</span>` : '';
-                    if (!year) return `  ${text}`;
-                    
-                    const W = 79;
-                    const leftLen = stripHtml(text).length + 2; // account for leading spacing
-                    const rightLen = stripHtml(year).length;
-                    const spacing = ' '.repeat(Math.max(2, W - leftLen - rightLen));
-                    return `  ${text}${spacing}${year}`;
-               }
-          )
-          .join('\n');
+          .map((a) => `<li><span>${boldify(a.text)}</span>${a.year ? `<em>${escapeHtml(a.year)}</em>` : ''}</li>`)
+          .join('');
+}
+
+function tagsFor(text) {
+     const t = text.toLowerCase();
+     const tags = [
+          ['risk', 'risk'],
+          ['attribution', 'performance attribution'],
+          ['limit', 'limits'],
+          ['report', 'reporting'],
+          ['genai', 'GenAI'],
+          ['rag', 'RAG'],
+          ['monitor', 'monitoring'],
+          ['platform', 'platform'],
+     ].filter(([needle]) => t.includes(needle)).map(([, tag]) => tag);
+     return [...new Set(tags)].map((tag) => `<span>${escapeHtml(tag)}</span>`).join('');
 }
 
 const TUI_SECTION_RENDERERS = {
-     summary: (c) => boldify(c),
+     summary: (c) => `<p>${boldify(c)}</p>`,
      skills: tuiSkills,
      experience: tuiExp,
      education: tuiEdu,
@@ -398,15 +339,14 @@ export function renderResume({ meta, sections }) {
 }
 
 export function renderResumeTerminal({ meta, sections }) {
-     // Pure text with literal `\n\n` line breaks for visible blank lines —
-     // both in the rendered view AND in any copy-pasted text. Drops the
-     // flex+gap wrapper since CSS gap doesn't translate to copyable blanks.
-     let body = tuiHeader(meta);
+     let body = `<div class="resume-tui">${tuiHeader(meta)}`;
      for (const sec of sections) {
           const fn = TUI_SECTION_RENDERERS[sec.title.toLowerCase()];
           const content = fn ? fn(sec.content) : boldify(sec.content);
-          body += `\n\n${sectionHead(sec.title)}\n\n${content}`;
+          const listClass = sec.title.toLowerCase() === 'education' || sec.title.toLowerCase() === 'achievements'
+               ? ' resume-list'
+               : '';
+          body += `<section class="resume-tui-section${listClass}">${sectionHead(sec.title)}${listClass ? `<ul>${content}</ul>` : content}</section>`;
      }
-     return body;
+     return `${body}</div>`;
 }
-

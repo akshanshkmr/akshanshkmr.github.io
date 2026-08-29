@@ -71,37 +71,8 @@ function renderSuggestions(scroll) {
      scroll.appendChild(row);
 }
 
-// ============================================================================
-// HARDCODED GEMINI API KEY CONFIGURATION
-// ============================================================================
-// Note: Committing an API key in plain text to a public GitHub repository will 
-// trigger automated security scanners and cause Google to revoke your key within minutes.
-//
-// To prevent auto-revocation:
-// 1. Encode your key in Base64 (e.g., run `btoa('your_key')` in browser console).
-// 2. Paste the encoded string into GEMINI_KEY_BASE64 below.
-// 3. (Recommended) Go to Google Cloud Console, click edit on this API key, 
-//    and set "HTTP referrers" restriction to your website domain:
-//    - https://akshanshkmr.github.io/*
-//    This secures your key so others cannot abuse it on their own domains.
-// ============================================================================
-const GEMINI_KEY_BASE64 = "REMOVED_EXPOSED_KEY"; // Base64 of the site's referrer-restricted Gemini key
-const GEMINI_KEY_RAW = "";    // OR paste raw key here (WARNING: will be auto-revoked if repository is public)
-// ============================================================================
-
 export default async function handleChatFallback(message, { renderBlock, scroll, resume, registry, renderEcho, ...ctx }) {
-     let apiKey = localStorage.getItem('gemini_api_key');
-
-     // Use hardcoded key if configured
-     if (GEMINI_KEY_BASE64) {
-          try {
-               apiKey = atob(GEMINI_KEY_BASE64.trim());
-          } catch (e) {
-               console.error("Failed to decode base64 Gemini key:", e);
-          }
-     } else if (GEMINI_KEY_RAW) {
-          apiKey = GEMINI_KEY_RAW.trim();
-     }
+     const apiKey = window.AKSHANSH_GEMINI_KEY || '';
 
      if (!apiKey) {
           renderBlock(scroll, {
@@ -109,15 +80,13 @@ export default async function handleChatFallback(message, { renderBlock, scroll,
                header: 'chat',
                meta: 'key missing',
                bodyHTML: `<span style="color:var(--red)">Gemini API Key is not configured.</span>\n\n` +
-                         `To chat with Akshansh's AI Persona, get a free key from Google AI Studio and configure it:\n` +
-                         `1. Get Key: <a href="https://aistudio.google.com/" target="_blank" style="color:var(--cyan);text-decoration:underline;">aistudio.google.com</a>\n` +
-                         `2. Save:    <span style="color:var(--accent)">/key &lt;your_key&gt;</span>\n\n` +
-                         `*Your key is stored strictly on your device and sent directly to Google's API.*`,
+                         `AI chat needs a server-side proxy or a runtime-injected key.\n` +
+                         `The public client no longer ships a Gemini API key.`,
           });
           return;
      }
 
-     const systemPrompt = `You are the AI Persona of Akshansh Kumar, a Senior Software Engineer & Platform Architect at D. E. Shaw. You are chatting with a recruiter or visitor on his personal terminal portfolio site (akshanshkmr.github.io). 
+     const systemPrompt = `You are the AI Persona of Akshansh Kumar, a Senior Software Engineer on the Risk team at D. E. Shaw, working across performance attribution, risk limits, reporting, and Risk GenAI. You are chatting with a recruiter or visitor on his personal terminal portfolio site (akshanshkmr.github.io). 
 
 Your goal is to answer questions about Akshansh's experience, technical skills, projects, education, and achievements using ONLY this verified resume data:
 ${JSON.stringify(resume)}

@@ -1,11 +1,11 @@
-# Akshansh.codes
+# akshanshkmr.github.io
 
-A premium, Claude Code TUI-style interactive terminal personal portfolio website. Visitors explore your experience, play games, and chat with your AI persona directly. Pure static SPA — no backend, zero hosting costs, and fast page loads.
+A Codex-style interactive terminal portfolio. Visitors explore your experience, run slash commands, and play embedded terminal games. Pure static SPA: no build step, no backend, fast GitHub Pages deploys.
 
 ## Features
 
 - **Interactive Command Surface**: Unified keyboard-driven `/resume` and `/theme` selections.
-- **Direct-Text AI Chatbot**: Type any natural language question directly in the prompt to chat with Akshansh's AI Persona (powered securely client-side by Gemini 2.5 Flash via a Bring-Your-Own-Key model).
+- **Direct-Text AI Chat Hook**: Natural language input routes to the chat surface when a runtime Gemini key or future server-side proxy is configured.
 - **Embedded Easter Eggs**: `/dino` (console cactus-runner), `/snake`, `/barrel-roll`, `/matrix`, `/whoami`, `/vim`, `/sudo`.
 - **Keyboard Shortcuts**: Arrow up/down command history, Tab/ArrowRight autocompletion, and `Ctrl+L` to clear.
 - **ATS-Friendly Print Variant**: Clean modern slate PDF download available in `/resume` printing configurations.

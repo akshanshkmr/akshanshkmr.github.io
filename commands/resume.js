@@ -1,4 +1,4 @@
-import { renderResume, renderResumeTerminal } from '../shell/resume-parser.js';
+import { renderResume, renderResumeTerminal } from '../shell/resume-parser.js?v=20260829';
 
 let cachedCss = null;
 
