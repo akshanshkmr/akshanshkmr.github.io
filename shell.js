@@ -23,7 +23,7 @@ import init from "./commands/eggs/ascii.js";
 import whoami from "./commands/eggs/whoami.js";
 import dino from "./commands/eggs/dino.js";
 import barrelRoll from "./commands/eggs/barrel-roll.js";
-import handleChatFallback from "./commands/chat.js";
+import handleChatFallback from "./commands/chat.js?v=20260830-4";
 import contact from "./commands/contact.js";
 import stats, { fetchTotals } from "./commands/stats.js";
 

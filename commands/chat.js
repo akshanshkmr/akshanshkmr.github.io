@@ -1,5 +1,34 @@
 import { parseInput } from '../shell/parser.js';
 
+const GEMINI_KEY = atob('REMOVED_EXPOSED_KEY');
+
+export function isKeyQuestAnswer(message, apiKey) {
+     return message.trim() === apiKey;
+}
+
+function celebrateKeyQuest(renderBlock, scroll) {
+     const confetti = document.createElement('div');
+     confetti.className = 'key-confetti';
+     confetti.setAttribute('aria-hidden', 'true');
+     const colors = ['var(--accent)', 'var(--ok)', 'var(--cyan)', 'var(--red)'];
+     for (let i = 0; i < 64; i += 1) {
+          const bit = document.createElement('i');
+          const spread = ((i * 47) % 760) - 380;
+          const rotation = 180 + ((i * 83) % 720);
+          bit.style.cssText = `--dx:${spread}px;--dy:${-180 - ((i * 71) % 300)}px;--ex:${spread * 1.15}px;--ey:${40 + ((i * 29) % 100)}px;--r:${rotation}deg;--er:${rotation * 1.5}deg;--s:${4 + (i % 6)}px;--c:${colors[i % colors.length]};--d:${(i % 9) * 18}ms;--t:${1500 + ((i * 61) % 650)}ms`;
+          confetti.appendChild(bit);
+     }
+     document.body.appendChild(confetti);
+     setTimeout(() => confetti.remove(), 2400);
+     renderBlock(scroll, {
+          type: 'tool',
+          header: 'side quest complete',
+          meta: 'secret found',
+          bodyHTML: `<strong>Access granted.</strong> You found the Gemini key hiding in the source. Nicely done, fellow code archaeologist.`,
+     });
+     scroll.scrollTop = scroll.scrollHeight;
+}
+
 function markdownToHtml(text) {
      // Basic HTML escape
      let html = String(text)
@@ -72,7 +101,12 @@ function renderSuggestions(scroll) {
 }
 
 export default async function handleChatFallback(message, { renderBlock, scroll, resume, registry, renderEcho, ...ctx }) {
-     const apiKey = window.AKSHANSH_GEMINI_KEY || '';
+     const apiKey = window.AKSHANSH_GEMINI_KEY || GEMINI_KEY;
+
+     if (isKeyQuestAnswer(message, apiKey)) {
+          celebrateKeyQuest(renderBlock, scroll);
+          return;
+     }
 
      if (!apiKey) {
           renderBlock(scroll, {

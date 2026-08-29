@@ -11,6 +11,10 @@ const html404 = read("./404.html");
 const css = read("./styles.css");
 const snake = read("./commands/snake.js");
 const ascii = read("./commands/eggs/ascii.js");
+const { isKeyQuestAnswer } = await import("./commands/chat.js");
+
+assert.equal(isKeyQuestAnswer("  discover-me  ", "discover-me"), true);
+assert.equal(isKeyQuestAnswer("almost", "discover-me"), false);
 
 assert.equal(existsSync(new URL("./mockup-preview.html", import.meta.url)), false);
 assert.equal(existsSync(new URL("./commands/key.js", import.meta.url)), false);
@@ -18,6 +22,7 @@ assert.match(html404, /pathSegmentsToKeep\s*=\s*0/);
 
 assert.doesNotMatch(index, /mobile-fallback/);
 assert.doesNotMatch(shell, /setupMobileFallback|commands\/key\.js|renderBox|renderWelcomeBox/);
+assert.match(shell, /commands\/chat\.js\?v=20260830-4/);
 assert.doesNotMatch(render, /renderBox|renderWelcomeBox|renderBanner/);
 assert.doesNotMatch(chat, /GEMINI_KEY_BASE64|GEMINI_KEY_RAW|gemini_api_key|\/key/);
 assert.doesNotMatch(shell, /BANNER_ART|banner-gt/);
@@ -40,6 +45,8 @@ assert.match(css, /\.resume-tui/);
 assert.match(css, /\.resume-project/);
 
 assert.match(index, /class="app-shell"/);
+assert.match(index, /shell\.js\?v=20260830-4/);
+assert.match(index, /styles\.css\?v=20260830-4/);
 assert.match(css, /--surface:/);
 assert.match(css, /\.app-shell/);
 assert.match(css, /\.boot-card/);
