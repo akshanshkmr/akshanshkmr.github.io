@@ -24,4 +24,23 @@ const saved = [process.env.GEMINI_API_KEY,process.env.UPSTASH_REDIS_REST_URL,pro
 delete process.env.GEMINI_API_KEY; delete process.env.UPSTASH_REDIS_REST_URL; delete process.env.UPSTASH_REDIS_REST_TOKEN;
 res=response(); await handler({method:'POST',headers:{origin:'https://akshanshkmr.github.io'},body:{question:'hello'}},res); assert.equal(res.code,503);
 ['GEMINI_API_KEY','UPSTASH_REDIS_REST_URL','UPSTASH_REDIS_REST_TOKEN'].forEach((key,i)=>{if(saved[i]!==undefined)process.env[key]=saved[i]});
+// Exercise the Vercel Marketplace variable names and the full success path without live credentials.
+const oldFetch=globalThis.fetch;
+const oldEnv={...process.env};
+process.env.GEMINI_API_KEY='test-key';
+process.env.KV_REST_API_URL='https://redis.example';
+process.env.KV_REST_API_TOKEN='test-token';
+delete process.env.UPSTASH_REDIS_REST_URL; delete process.env.UPSTASH_REDIS_REST_TOKEN;
+let calls=0;
+globalThis.fetch=async (url)=>{
+  calls++;
+  if(String(url)==='https://redis.example')return {ok:true,json:async()=>({result:1})};
+  return {ok:true,json:async()=>({candidates:[{content:{parts:[{text:'A grounded answer.'}]}}]})};
+};
+res=response(); await handler({method:'POST',headers:{origin:'https://akshanshkmr.github.io'},body:{question:'Tell me about GenAI'}},res);
+assert.equal(res.code,200); assert.equal(res.body.answer,'A grounded answer.'); assert.equal(calls,2);
+globalThis.fetch=oldFetch;
+for(const key of ['GEMINI_API_KEY','KV_REST_API_URL','KV_REST_API_TOKEN','UPSTASH_REDIS_REST_URL','UPSTASH_REDIS_REST_TOKEN']){
+  if(oldEnv[key]===undefined)delete process.env[key];else process.env[key]=oldEnv[key];
+}
 console.log('Portfolio checks passed.');
