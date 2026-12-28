@@ -12,7 +12,7 @@
   <title>Akshansh Kumar — Software Engineer & Applied AI</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23535de1'/%3E%3Ctext x='16' y='22' text-anchor='middle' fill='white' font-family='sans-serif' font-size='17' font-weight='bold'%3Ea%3C/text%3E%3C/svg%3E">
   <script>try{const t=localStorage.getItem('portfolio-theme');document.documentElement.dataset.theme=t|| (matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){}</script>
-  <link rel="stylesheet" href="app.css?v=20261228">
+  <link rel="stylesheet" href="app.css?v=20261228b">
 </head>
 <body>
   <div class="app">
@@ -27,15 +27,25 @@
         <a href="#contact" data-view="contact"><span aria-hidden="true">↗</span> Contact</a>
         <a href="#chat" data-view="chat"><span aria-hidden="true">✧</span> Ask</a>
       </nav>
-      <div class="sidebar-bottom"><span class="avatar">AK</span><div><strong>Akshansh Kumar</strong><small>Gurugram, India</small></div></div>
     </aside>
     <div class="main-shell">
-      <header class="topbar"><span id="breadcrumb">Portfolio <span>/</span> Overview</span><div class="top-actions"><a href="https://github.com/akshanshkmr" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a><button id="theme-toggle" class="theme-toggle" type="button" aria-label="Switch theme" title="Switch theme"><span aria-hidden="true">☼</span><span aria-hidden="true">☾</span></button></div></header>
+      <header class="topbar"><span id="breadcrumb">Portfolio <span>/</span> Overview</span>
+        <div class="profile-menu">
+          <button id="profile-toggle" class="profile-toggle" type="button" aria-label="Open profile menu" aria-expanded="false" aria-controls="profile-panel"><span class="avatar" aria-hidden="true">AK</span></button>
+          <div id="profile-panel" class="profile-panel" hidden>
+            <div class="profile-heading"><strong>Akshansh Kumar</strong><span>Engineering &amp; applied AI</span></div>
+            <a class="profile-link" href="https://github.com/akshanshkmr" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+            <div class="profile-row"><span>Appearance</span><button id="theme-toggle" class="theme-toggle" type="button" aria-label="Switch theme" title="Switch theme"><span aria-hidden="true">☼</span><span aria-hidden="true">☾</span></button></div>
+            <div class="profile-row profile-views"><span>Site views</span><span id="visitor-count" aria-live="polite">Loading…</span></div>
+          </div>
+        </div>
+      </header>
       <main id="content" class="content" tabindex="-1"></main>
       <div class="composer-area"><form id="chat-form" class="composer"><label class="sr-only" for="chat-input">Ask about Akshansh’s work</label><span aria-hidden="true" class="composer-icon">✧</span><input id="chat-input" maxlength="1000" placeholder="Ask about my work, experience, or skills..." autocomplete="off"><button type="submit" aria-label="Send question">↑</button></form><p id="chat-note">Explore verified resume topics. This is not a live AI chat.</p></div>
     </div>
   </div>
+  <script data-goatcounter="https://akshanshkmr.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
   <script src="config.js"></script>
-  <script type="module" src="app.js?v=20261228"></script>
+  <script type="module" src="app.js?v=20261228b"></script>
 </body>
 </html>

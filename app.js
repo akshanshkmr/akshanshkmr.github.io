@@ -6,6 +6,32 @@ const input = document.querySelector('#chat-input');
 const form = document.querySelector('#chat-form');
 const breadcrumb = document.querySelector('#breadcrumb');
 const themeToggle = document.querySelector('#theme-toggle');
+const profileToggle = document.querySelector('#profile-toggle');
+const profilePanel = document.querySelector('#profile-panel');
+function setProfileOpen(open, restoreFocus = false){
+  profilePanel.hidden = !open;
+  profileToggle.setAttribute('aria-expanded', String(open));
+  profileToggle.setAttribute('aria-label', open ? 'Close profile menu' : 'Open profile menu');
+  if (restoreFocus) profileToggle.focus();
+}
+profileToggle.addEventListener('click', () => setProfileOpen(profilePanel.hidden));
+document.addEventListener('click', event => {
+  if (!profilePanel.hidden && !event.target.closest('.profile-menu')) setProfileOpen(false);
+});
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && !profilePanel.hidden) setProfileOpen(false, true);
+});
+async function loadVisitCount(){
+  const target = document.querySelector('#visitor-count');
+  try {
+    const response = await fetch('https://akshanshkmr.goatcounter.com/counter/TOTAL.json', {cache:'no-store'});
+    if (!response.ok) throw new Error('Count unavailable');
+    const data = await response.json();
+    if (data.count == null || !/^[\d,]+$/.test(String(data.count))) throw new Error('Invalid count');
+    target.textContent = String(data.count);
+  } catch { target.textContent = 'Unavailable'; }
+}
+loadVisitCount();
 let resume;
 let thread = [];
 let busy = false;
