@@ -1,6 +1,7 @@
 import { parseResume, renderResume } from './lib/resume-parser.js?v=20261228k';
 import { answerQuestion } from './lib/chat-fallback.js?v=20261228k';
 import { fetchGitHubStats } from './lib/github-stats.js?v=20261228k';
+import { renderMarkdown } from './lib/markdown.js?v=20261228m';
 
 const content = document.querySelector('#content');
 const input = document.querySelector('#chat-input');

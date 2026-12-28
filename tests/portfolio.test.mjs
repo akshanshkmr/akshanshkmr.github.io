@@ -59,6 +59,7 @@ assert.match(modelRequest.systemInstruction.parts[0].text, /strongest relevant c
 assert.match(modelRequest.systemInstruction.parts[0].text, /never invent/i);
 assert.doesNotMatch(await read('./assets/styles/resume-print.css'), /height:\s*297mm|overflow:\s*hidden/);
 assert.match(await read('./src/app.js'), /Impact in numbers/);
+assert.match(await read('./src/app.js'), /import\s*\{\s*renderMarkdown\s*\}\s*from/);
 globalThis.fetch=oldFetch;
 for(const key of ['GEMINI_API_KEY','KV_REST_API_URL','KV_REST_API_TOKEN','UPSTASH_REDIS_REST_URL','UPSTASH_REDIS_REST_TOKEN']){
   if(oldEnv[key]===undefined)delete process.env[key];else process.env[key]=oldEnv[key];
