@@ -1,5 +1,5 @@
 import { parseResume, renderResume } from './shell/resume-parser.js';
-import { answerQuestion } from './commands/chat.js';
+import { answerQuestion } from './commands/chat.js?v=20261228';
 
 const content = document.querySelector('#content');
 const input = document.querySelector('#chat-input');
@@ -10,34 +10,72 @@ let resume;
 let thread = [];
 let busy = false;
 const API_URL = window.PORTFOLIO_CHAT_API || '';
+document.querySelector('#chat-note').textContent = API_URL ? 'Answers use portfolio information and may be inaccurate.' : 'Explore verified resume topics. This is not a live AI chat.';
 const escape = (value) => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const clean = (value) => String(value ?? '').replace(/\*\*/g, '');
 const projects = [
-  {id:'genai', icon:'✧', title:'Risk GenAI', match:/GenAI/i, desc:'Making risk knowledge and data easier to access with natural language.', tags:'Applied AI · RAG · Semantic search'},
-  {id:'replay', icon:'▷', title:'Session Replay', match:/Session Replay/i, desc:'A hackathon-winning debugging platform adopted by engineers.', tags:'Developer tools · Telemetry · Test generation'},
-  {id:'risk', icon:'▥', title:'Risk Engineering', match:/Attribution/i, desc:'Reliable validation and root-cause workflows for portfolio risk.', tags:'Performance attribution · Automation · Analytics'},
-  {id:'platform', icon:'▦', title:'Workflow & Metrics', match:/Workflow/i, desc:'Engineering visibility and orchestration across 15+ teams.', tags:'Developer platforms · Observability'},
-  {id:'servers', icon:'◫', title:'Server Performance', match:/Server Performance/i, desc:'Resource monitoring and anomaly detection across server fleets.', tags:'Infrastructure · Monitoring · Optimization'}
+  {id:'genai', icon:'✧', title:'Risk GenAI', match:/GenAI/i, desc:'Making risk knowledge and data easier to access with natural language.', tags:'Applied AI · RAG · Semantic search', metric:'45%', outcome:'lower hallucination rates', focus:'Hierarchical routing across a 100k+ line codebase'},
+  {id:'replay', icon:'▷', title:'Session Replay', match:/Session Replay/i, desc:'A hackathon-winning debugging platform adopted by engineers.', tags:'Developer tools · Telemetry · Test generation', metric:'50+', outcome:'daily engineers', focus:'First place in the 2024 firm-wide hackathon'},
+  {id:'risk', icon:'▥', title:'Risk Engineering', match:/Attribution/i, desc:'Reliable validation and root-cause workflows for portfolio risk.', tags:'Performance attribution · Automation · Analytics', metric:'50%', outcome:'less manual debugging', focus:'Root-cause isolation for portfolio risk workflows'},
+  {id:'platform', icon:'▦', title:'Workflow & Metrics', match:/Workflow/i, desc:'Engineering visibility and orchestration across 15+ teams.', tags:'Developer platforms · Observability', metric:'15+', outcome:'engineering teams', focus:'Shared operational and developer metrics'},
+  {id:'servers', icon:'◫', title:'Server Performance', match:/Server Performance/i, desc:'Resource monitoring and anomaly detection across server fleets.', tags:'Infrastructure · Monitoring · Optimization', metric:'18%', outcome:'lower cloud infrastructure spend', focus:'Monitoring across thousands of servers'}
 ];
 function projectData(p){return resume.experience.flatMap(j=>j.projects).find(item=>p.match.test(item.title));}
-function rows(items){return `<div class="work-list">${items.map(p=>`<a class="work-row" href="#project/${p.id}"><span class="work-icon" aria-hidden="true">${p.icon}</span><span><span class="work-title">${p.title}</span><span class="work-desc">${p.desc}</span></span><span class="work-arrow" aria-hidden="true">›</span></a>`).join('')}</div>`;}
-function prompts(){return `<div class="prompts"><h2>Explore with a question</h2><div class="prompt-list"><button class="prompt-chip" data-ask="Tell me about your GenAI work">How have you used GenAI? ↗</button><button class="prompt-chip" data-ask="Tell me about your hackathon wins">What have you built? ↗</button><button class="prompt-chip" data-ask="What is your tech stack?">What is your tech stack? ↗</button></div></div>`;}
-function overview(){return `<div class="page"><section class="hero"><div><p class="eyebrow">Senior software engineer · Applied AI · D. E. Shaw</p><h1>Building systems for high-stakes decisions.</h1><p class="hero-copy">I build reliable software and applied AI for risk teams — from natural-language access to knowledge and data to the systems behind portfolio decisions.</p><div class="actions"><a href="#resume" class="button primary">View resume <span aria-hidden="true">↗</span></a><a href="#contact" class="button">Get in touch</a></div></div><aside class="hero-aside">Currently<strong>Senior Member, Tech</strong>D. E. Shaw<br>Gurugram, India</aside></section><section><div class="section-heading"><h2>Selected work</h2><a href="#projects">View all work ↗</a></div>${rows(projects.slice(0,3))}</section>${prompts()}</div>`;}
+function rows(items){return `<div class="work-list">${items.map(p=>`<a class="work-row" href="#project/${p.id}"><span class="work-icon" aria-hidden="true">${p.icon}</span><span><span class="work-title">${p.title}</span><span class="work-desc">${p.desc}</span></span><span class="work-result"><strong>${p.metric}</strong><span>${p.outcome}</span></span><span class="work-arrow" aria-hidden="true">↗</span></a>`).join('')}</div>`;}
+function prompts(){return `<div class="prompts"><div><h2>Explore the details</h2><p>Choose a question to find an answer in my resume.</p></div><div class="prompt-list"><button class="prompt-chip" data-ask="Tell me about your GenAI work">How have you used GenAI?</button><button class="prompt-chip" data-ask="Tell me about your session replay platform">What did you build at the hackathon?</button><button class="prompt-chip" data-ask="What is your tech stack?">What’s your tech stack?</button></div></div>`;}
+function overview(){return `<div class="page"><section class="hero"><div><p class="eyebrow">Akshansh Kumar / Software engineer</p><h1>Building systems for high-stakes decisions.</h1><p class="hero-copy">I build reliable software and applied AI for risk teams at D. E. Shaw, from natural-language access to knowledge and data to the systems behind portfolio decisions.</p><div class="actions"><a href="#projects" class="button primary">Explore selected work <span aria-hidden="true">↗</span></a><a href="#resume" class="button">View resume</a></div></div><aside class="hero-aside"><span class="hero-aside-label">A little context</span><strong>Engineering for the moments that matter.</strong><p>From portfolio risk to the tools engineers use every day.</p><span class="hero-aside-foot">Based in Gurugram, India</span></aside></section><section><div class="section-heading"><div><h2>Selected work</h2><p>Real problems, measurable outcomes.</p></div><a href="#projects">All projects <span aria-hidden="true">↗</span></a></div>${rows(projects.slice(0,3))}</section>${prompts()}</div>`;}
 function detail(title, intro, body){return `<div class="page"><header class="detail-head"><p class="eyebrow">Akshansh Kumar / ${escape(title)}</p><h1>${escape(title)}</h1>${intro?`<p class="page-intro">${escape(intro)}</p>`:''}</header>${body}</div>`;}
 function makeView(view){
  if(view==='overview')return overview();
  if(view==='projects')return detail('Selected work','A closer look at the systems, tools, and applied AI I’ve built.',rows(projects));
- if(view.startsWith('project/')){let p=projects.find(x=>x.id===view.split('/')[1]);if(!p)return overview();let data=projectData(p);return detail(p.title,p.desc,`<div class="detail-card"><p class="meta">${escape(p.tags)}</p><h2>The work</h2><p>${escape(clean(data?.desc || ''))}</p></div><div class="actions"><button class="button" data-ask="${escape(`Tell me about ${p.title}`)}">Ask about this work ↗</button><a class="button" href="#projects">All work</a></div>`);}
+ if(view.startsWith('project/')){let p=projects.find(x=>x.id===view.split('/')[1]);if(!p)return overview();let data=projectData(p);return detail(p.title,p.desc,`<div class="project-summary"><div><span>Outcome</span><strong>${escape(p.metric)}</strong><p>${escape(p.outcome)}</p></div><div><span>Focus</span><strong>${escape(p.focus)}</strong><p>${escape(p.tags)}</p></div></div><div class="detail-card"><h2>What I built</h2><p>${escape(clean(data?.desc || ''))}</p></div><div class="actions"><button class="button" data-ask="${escape(`Tell me about ${p.title}`)}">Ask about this work ↗</button><a class="button" href="#projects">All work</a></div>`);}
  if(view==='experience')return detail('Experience','Engineering reliable systems and AI tools in high-stakes environments.',`<div class="detail-card"><p class="meta">August 2020 – present · Gurugram, India</p><h2>Senior Member, Tech · D. E. Shaw</h2><p>${escape(resume.summary)}</p></div>${projects.map(p=>{let d=projectData(p);return `<div class="detail-card"><p class="meta">${escape(p.tags)}</p><h2>${escape(p.title)}</h2><p>${escape(clean(d?.desc || ''))}</p></div>`}).join('')}`);
  if(view==='resume')return detail('Resume','Experience, skills, education, and achievements.',`<div class="actions"><button class="button primary" id="print-resume">Print or save as PDF ↗</button><a class="button" href="./resume.md" download>Download text</a></div><div class="detail-card"><h2>Summary</h2><p>${escape(resume.summary)}</p></div><div class="detail-card"><h2>Skills</h2><p>${resume.skills.map(r=>escape(`${r[0]}: ${r.slice(1).join(', ')}`)).join('\n')}</p></div><div class="detail-card"><h2>Education</h2><p>${resume.education.map(r=>escape(r.join(' · '))).join('\n')}</p></div><div class="detail-card"><h2>Achievements</h2><p>${resume.achievements.map(a=>escape(`${clean(a.text)}${a.year?' · '+a.year:''}`)).join('\n')}</p></div><div class="actions"><a href="#experience" class="button">Explore experience ↗</a></div>`);
- if(view==='contact')return detail('Let’s connect','Interested in engineering, applied AI, or a conversation about my work? I’d love to hear from you.',`<div class="actions"><a class="button primary" href="mailto:${escape(resume.meta.email)}">Email me ↗</a><a class="button" href="https://${escape(resume.meta.linkedin)}" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a><a class="button" href="https://${escape(resume.meta.github)}" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div>`);
- if(view==='chat')return `<div class="chat-thread"><div class="chat-welcome"><p class="eyebrow">Portfolio assistant</p><h1>Let’s talk about the work.</h1><p>Ask about my experience, technical skills, or projects. Answers are based on my resume.</p></div>${thread.map(m=>`<div class="message ${m.role}"><span class="message-icon" aria-hidden="true">${m.role==='user'?'You':'✧'}</span><div class="message-body">${escape(m.text)}${m.source?'<a class="source" href="#resume">Source: resume and project information ↗</a>':''}</div></div>`).join('')}</div>`;
+ if(view==='contact')return detail('Let’s connect','Have a role, a project, or an interesting engineering problem in mind? I’d be glad to hear from you.',`<div class="contact-grid"><a class="contact-item" href="mailto:${escape(resume.meta.email)}"><span>Email</span><strong>${escape(resume.meta.email)}</strong><small>Start a conversation ↗</small></a><a class="contact-item" href="https://${escape(resume.meta.linkedin)}" target="_blank" rel="noopener noreferrer"><span>LinkedIn</span><strong>Connect professionally</strong><small>View profile ↗</small></a><a class="contact-item" href="https://${escape(resume.meta.github)}" target="_blank" rel="noopener noreferrer"><span>GitHub</span><strong>Explore my code</strong><small>View repositories ↗</small></a></div>`);
+ if(view==='chat')return `<div class="chat-thread"><div class="chat-welcome"><p class="eyebrow">Portfolio assistant</p><h1>Let’s talk about the work.</h1><p>Choose a topic or ask about my experience, technical skills, or projects. ${API_URL?'Answers use my resume as context.':'Answers are selected from my resume.'}</p>${thread.length?'':prompts()}</div><div class="chat-messages" aria-live="polite">${thread.map(m=>`<div class="message ${m.role}"><span class="message-icon" aria-hidden="true">${m.role==='user'?'You':'✧'}</span><div class="message-body">${escape(m.text)}${m.source?'<a class="source" href="#resume">Source: resume and project information ↗</a>':''}</div></div>`).join('')}</div>${thread.length?'<div class="chat-tools"><button class="button" data-clear-chat>Start a new conversation</button></div>':''}</div>`;
  return overview();
 }
 function render(){const view=decodeURIComponent(location.hash.slice(1))||'overview';content.innerHTML=makeView(view);const label=({overview:'Overview',experience:'Experience',projects:'Selected work',resume:'Resume',contact:'Contact',chat:'Ask'})[view] || (view.startsWith('project/')?'Selected work':'Overview');breadcrumb.innerHTML=`Portfolio <span>/</span> ${escape(label)}`;document.querySelectorAll('.nav a').forEach(a=>{let active=a.dataset.view===(view.startsWith('project/')?'projects':view);a.classList.toggle('active',active);if(active)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});content.scrollTop=0;}
-async function ask(question){question=question.trim();if(!question||busy)return;busy=true;input.value='';thread.push({role:'user',text:question});thread.push({role:'assistant',text:'Looking through the portfolio…'});if(location.hash!=='#chat')location.hash='chat';else render();try{let answer;if(API_URL){const response=await fetch(API_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({question})});if(!response.ok)throw new Error('Chat is unavailable');const data=await response.json();answer=data.answer;}else{const result=answerQuestion(question,resume);answer=result?result.answer:'I can help with questions about GenAI, risk engineering, skills, education, or achievements. Try one of those topics, or explore the resume.';}thread[thread.length-1]={role:'assistant',text:answer,source:true};}catch{thread[thread.length-1]={role:'assistant',text:'The assistant is temporarily unavailable. Please try again, or explore the resume and selected work.',source:false};}finally{busy=false;if(location.hash==='#chat'){render();content.scrollTop=content.scrollHeight;}}}
+async function ask(question){
+  question=question.trim();
+  if(!question||busy)return;
+  busy=true;
+  input.value='';
+  const sendButton=form.querySelector('button[type="submit"]');
+  sendButton.disabled=true;
+  thread.push({role:'user',text:question});
+  thread.push({role:'assistant',text:'Looking through the portfolio…'});
+  if(location.hash!=='#chat')location.hash='chat';else render();
+  const localAnswer=()=>{
+    const result=answerQuestion(question,resume);
+    return result ? {text:result.answer,source:result.title!=='Welcome'} : {text:'I can answer questions about Akshansh’s GenAI work, engineering projects, skills, education, achievements, and contact details. Try asking about one of those topics.',source:false};
+  };
+  try{
+    let reply;
+    if(API_URL){
+      try {
+        const response=await fetch(API_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({question})});
+        if(!response.ok)throw new Error('Chat unavailable');
+        const data=await response.json();
+        if(typeof data.answer!=='string'||!data.answer.trim())throw new Error('Empty response');
+        reply={text:data.answer,source:true};
+      } catch {
+        const fallback=localAnswer();
+        reply={...fallback,text:`Live chat is unavailable right now. Here’s what I found in the resume:\n\n${fallback.text}`};
+      }
+    }else reply=localAnswer();
+    thread[thread.length-1]={role:'assistant',...reply};
+  }finally{
+    busy=false;
+    sendButton.disabled=false;
+    if(location.hash==='#chat'){render();content.scrollTop=content.scrollHeight;}
+  }
+}
+
 form.addEventListener('submit',e=>{e.preventDefault();ask(input.value)});
-document.addEventListener('click',e=>{const askButton=e.target.closest('[data-ask]');if(askButton)ask(askButton.dataset.ask);if(e.target.closest('#print-resume')){const w=window.open('','_blank');if(!w)return;w.document.write(`<!doctype html><html><head><title>Akshansh Kumar — Resume</title><link rel="stylesheet" href="${new URL('resume-print.css',location.href)}"></head><body><div class="resume">${renderResume(resume)}</div></body></html>`);w.document.close();w.addEventListener('load',()=>w.print(),{once:true});}});
-themeToggle.addEventListener('click',()=>{const next=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=next;try{localStorage.setItem('portfolio-theme',next)}catch{}});
-window.addEventListener('hashchange',render);
+document.addEventListener('click',e=>{const askButton=e.target.closest('[data-ask]');if(askButton)ask(askButton.dataset.ask);if(e.target.closest('[data-clear-chat]')&&!busy){thread=[];render();input.focus();}if(e.target.closest('#print-resume')){const w=window.open('','_blank');if(!w)return;w.document.write(`<!doctype html><html><head><title>Akshansh Kumar — Resume</title><link rel="stylesheet" href="${new URL('resume-print.css',location.href)}"></head><body><div class="resume">${renderResume(resume)}</div></body></html>`);w.document.close();w.addEventListener('load',()=>w.print(),{once:true});}});
+function updateThemeLabel(){const dark=document.documentElement.dataset.theme==='dark';themeToggle.setAttribute('aria-label',dark?'Switch to light theme':'Switch to dark theme');themeToggle.setAttribute('title',dark?'Switch to light theme':'Switch to dark theme');}
+updateThemeLabel();
+themeToggle.addEventListener('click',()=>{const next=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=next;updateThemeLabel();try{localStorage.setItem('portfolio-theme',next)}catch{}});
+window.addEventListener('hashchange',()=>{render();if(location.hash!=='#chat')content.focus({preventScroll:true});});
 try{const response=await fetch('./resume.md');if(!response.ok)throw new Error('Resume unavailable');resume=parseResume(await response.text());render();}catch{content.innerHTML='<div class="page"><h1>Portfolio unavailable</h1><p>Could not load the resume. Please refresh the page or <a href="mailto:akshanshkmr821@gmail.com">get in touch</a>.</p></div>';}
