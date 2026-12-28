@@ -19,7 +19,6 @@ src/app.js            Page rendering and browser interactions
 src/lib/              Resume parsing, safe chat formatting, fallback answers, and GitHub stats
 resume.md             Shared content for the site, print view, and AI
 public/               Public social images
-legacy/terminal/      Archived terminal-era code (not used by the live site)
 tests/                Automated checks
 index.html, config.js GitHub Pages entry point and public configuration
 ```
