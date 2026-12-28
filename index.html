@@ -1,118 +1,40 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-     <head>
-          <meta charset="UTF-8" />
-          <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-          <title>Akshansh — terminal</title>
-          <meta name="description" content="Akshansh Kumar — Senior Software Engineer at D.E. Shaw. Type a slash command to explore." />
-          <meta name="author" content="Akshansh Kumar" />
-          <meta property="og:type" content="website" />
-          <meta property="og:url" content="https://akshanshkmr.github.io/" />
-          <meta property="og:title" content="akshanshkmr.github.io" />
-          <meta property="og:description" content="Senior SWE @ D.E. Shaw. Type /resume, /theme, or just ask my AI persona anything." />
-          <meta property="og:image" content="https://akshanshkmr.github.io/public/og-image.png" />
-          <meta property="og:image:width" content="1200" />
-          <meta property="og:image:height" content="630" />
-          <meta name="twitter:card" content="summary_large_image" />
-          <meta name="twitter:title" content="akshanshkmr.github.io" />
-          <meta name="twitter:description" content="Senior SWE @ D.E. Shaw. Type /resume, /theme, or just ask my AI persona anything." />
-          <meta name="twitter:image" content="https://akshanshkmr.github.io/public/og-image.png" />
-          <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%230b0c11'/><text x='16' y='20' font-family='monospace' font-size='12' font-weight='700' text-anchor='middle' fill='%238ab4f8'>$_</text></svg>" />
-          <link rel="stylesheet" href="styles.css?v=20260830-4" />
-
-          <!-- Structured data: helps search engines surface this page for "Akshansh Kumar" -->
-          <script type="application/ld+json">
-          {
-               "@context": "https://schema.org",
-               "@type": "Person",
-               "name": "Akshansh Kumar",
-               "jobTitle": "Senior Software Engineer",
-               "worksFor": { "@type": "Organization", "name": "D. E. Shaw" },
-               "url": "https://akshanshkmr.github.io/",
-               "email": "mailto:akshanshkmr821@gmail.com",
-               "address": { "@type": "PostalAddress", "addressLocality": "Gurugram", "addressCountry": "India" },
-               "sameAs": [
-                    "https://linkedin.com/in/akshanshkmr",
-                    "https://github.com/akshanshkmr"
-               ]
-          }
-          </script>
-
-          <!-- Privacy-friendly analytics (no cookies). -->
-          <script
-               data-goatcounter="https://akshanshkmr.goatcounter.com/count"
-               async src="//gc.zgo.at/count.js"></script>
-
-          <script>
-               // GitHub Pages SPA fallback decoder — restores deep-link paths
-               // routed through 404.html. See `404.html` for the encoder side.
-               (function (l) {
-                    if (l.search && l.search[1] === '/') {
-                         var decoded = l.search
-                              .slice(1)
-                              .split('&')
-                              .map(function (s) { return s.replace(/~and~/g, '&'); })
-                              .join('?');
-                         window.history.replaceState(null, null,
-                              l.pathname.slice(0, -1) + decoded + l.hash);
-                    }
-               })(window.location);
-          </script>
-     </head>
-     <body>
-          <div class="app-shell">
-               <header class="shell-titlebar" aria-label="Portfolio terminal">
-                    <span class="window-dot dot-red"></span>
-                    <span class="window-dot dot-yellow"></span>
-                    <span class="window-dot dot-green"></span>
-                    <span class="shell-title">akshanshkmr.github.io</span>
-                    <span class="shell-pill">online</span>
-               </header>
-
-               <main class="scroll" id="scroll" aria-live="polite"></main>
-
-          <!-- Quick actions: tappable command buttons (shown on mobile, where ↑↓/tab hints are useless) -->
-          <nav class="hud-panel" id="hud" aria-label="Quick actions">
-               <span class="hud-label" aria-hidden="true">&gt;</span>
-               <button class="hud-btn" type="button" data-cmd="/resume">/resume</button>
-               <button class="hud-btn" type="button" data-cmd="/help">/help</button>
-               <button class="hud-btn" type="button" data-cmd="/theme">/theme</button>
-               <button class="hud-btn" type="button" data-cmd="/contact">/contact</button>
-               <button class="hud-btn" type="button" data-cmd="/snake">/snake</button>
-          </nav>
-
-          <div class="prompt-wrap" id="prompt-wrap">
-               <div class="prompt-line top"><span class="corner">╭</span><span class="dashes-fill"></span><span class="corner">╮</span></div>
-               <div class="prompt-line mid">
-                    <span class="corner">│</span>
-                    <form class="prompt-form" id="prompt" autocomplete="off">
-                         <div class="input-suggest-wrap">
-                              <span class="ghost-text" id="ghost-text"></span>
-                              <input
-                                   class="prompt-input"
-                                   id="prompt-input"
-                                   type="text"
-                                   spellcheck="false"
-                                   autocapitalize="off"
-                                   autocorrect="off"
-                                   placeholder="Try /resume, /theme, or ask me anything"
-                                   aria-label="Terminal input"
-                              />
-                         </div>
-                    </form>
-                    <span class="corner">│</span>
-               </div>
-               <div class="prompt-line bot"><span class="corner">╰</span><span class="dashes-fill"></span><span class="corner">╯</span></div>
-          </div>
-
-               <div class="statusbar">
-                    <span><span class="key">↑↓</span> history &nbsp;·&nbsp; <span class="key">tab</span> autocomplete</span>
-                    <span><span class="ok-dot">●</span> <span id="visit-count">online</span> &nbsp;·&nbsp; akshanshkmr.github.io</span>
-               </div>
-          </div>
-
-          <div class="toast" id="toast" role="status" aria-live="polite"></div>
-
-          <script type="module" src="shell.js?v=20260830-4"></script>
-     </body>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f8fc">
+  <meta name="description" content="Akshansh Kumar is a senior software engineer building reliable systems and applied AI at D. E. Shaw.">
+  <meta property="og:title" content="Akshansh Kumar — Software Engineer & Applied AI">
+  <meta property="og:description" content="Explore my work in applied AI, risk engineering, and developer tools.">
+  <meta property="og:image" content="https://akshanshkmr.github.io/public/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <title>Akshansh Kumar — Software Engineer & Applied AI</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23535de1'/%3E%3Ctext x='16' y='22' text-anchor='middle' fill='white' font-family='sans-serif' font-size='17' font-weight='bold'%3Ea%3C/text%3E%3C/svg%3E">
+  <script>try{const t=localStorage.getItem('portfolio-theme');document.documentElement.dataset.theme=t|| (matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){}</script>
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar" aria-label="Portfolio navigation">
+      <a href="#overview" class="brand"><span class="brand-mark">a<span>k</span></span><span>Akshansh Kumar<small>Engineering & applied AI</small></span></a>
+      <div class="nav-label">Explore</div>
+      <nav class="nav" aria-label="Sections">
+        <a href="#overview" data-view="overview"><span aria-hidden="true">⌂</span> Overview</a>
+        <a href="#experience" data-view="experience"><span aria-hidden="true">▤</span> Experience</a>
+        <a href="#projects" data-view="projects"><span aria-hidden="true">◇</span> Selected work</a>
+        <a href="#resume" data-view="resume"><span aria-hidden="true">▧</span> Resume</a>
+        <a href="#contact" data-view="contact"><span aria-hidden="true">↗</span> Contact</a>
+      </nav>
+      <div class="sidebar-bottom"><span class="avatar">AK</span><div><strong>Akshansh Kumar</strong><small>Gurugram, India</small></div></div>
+    </aside>
+    <div class="main-shell">
+      <header class="topbar"><span id="breadcrumb">Portfolio <span>/</span> Overview</span><div class="top-actions"><a href="https://github.com/akshanshkmr" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a><button id="theme-toggle" class="theme-toggle" type="button" aria-label="Switch theme" title="Switch theme"><span aria-hidden="true">☼</span><span aria-hidden="true">☾</span></button></div></header>
+      <main id="content" class="content" tabindex="-1"></main>
+      <div class="composer-area"><form id="chat-form" class="composer"><label class="sr-only" for="chat-input">Ask about Akshansh’s work</label><span aria-hidden="true" class="composer-icon">✧</span><input id="chat-input" maxlength="1000" placeholder="Ask about my work, experience, or skills..." autocomplete="off"><button type="submit" aria-label="Send question">↑</button></form><p id="chat-note">Answers are based on Akshansh’s resume and project information.</p></div>
+    </div>
+  </div>
+  <script src="config.js"></script>
+  <script type="module" src="app.js"></script>
+</body>
 </html>

@@ -61,14 +61,30 @@ function renderInitial(scroll) {
   const boot = document.createElement("section");
   boot.className = "boot-card";
   boot.innerHTML = `
-    <p class="boot-kicker">~/akshansh</p>
-    <h1>Akshansh Kumar</h1>
-    <p class="boot-role">Senior Software Engineer · performance attribution · risk GenAI</p>
-    <div class="boot-actions">
-      <span>/resume</span>
-      <span>/contact</span>
-      <span>/theme</span>
-      <span>ask anything</span>
+    <div class="hero-intro">
+      <div>
+        <p class="boot-kicker">Akshansh Kumar / Senior Software Engineer</p>
+        <h1>Building systems for<br>high-stakes decisions.</h1>
+        <p class="boot-role">I build reliable software and applied AI for risk teams at D. E. Shaw — from natural-language access to data to the systems behind portfolio decisions.</p>
+        <div class="hero-actions">
+          <button type="button" data-cmd="/resume">Explore my resume</button>
+          <a href="mailto:akshanshkmr821@gmail.com">Get in touch</a>
+          <a href="https://www.linkedin.com/in/akshanshkmr" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        </div>
+      </div>
+      <aside class="hero-note"><span>Currently</span><strong>Senior Member, Tech</strong><span>D. E. Shaw · Gurugram</span><span>Building with Python, RAG &amp; data</span></aside>
+    </div>
+    <div class="work-heading"><h2>Selected impact</h2><span>From my work at D. E. Shaw</span></div>
+    <div class="work-grid">
+      <article><span class="work-tag">Applied AI</span><h3>Making risk knowledge searchable</h3><p>Built RAG over a 100k+ line codebase, using hierarchical routing to reduce hallucination rates by 45%.</p><span class="work-tech">FAISS / semantic search / LLMs</span></article>
+      <article><span class="work-tag">Developer tools</span><h3>From hackathon to production</h3><p>Led a session replay platform that won the 2024 firm-wide hackathon and grew to 50+ daily engineers.</p><span class="work-tech">Telemetry / replay / test generation</span></article>
+      <article><span class="work-tag">Risk engineering</span><h3>Faster paths to root cause</h3><p>Built validation and root-cause workflows for portfolio risk, cutting manual debugging cycles by 50%.</p><span class="work-tech">Attribution / analytics / automation</span></article>
+    </div>
+    <div class="explore-note"><strong>Curious about the details?</strong> Ask a question or choose a starting point. Answers come directly from my resume.</div>
+    <div class="starter-questions" aria-label="Suggested questions">
+      <button type="button" data-question="Tell me about your GenAI work">How have you used GenAI? <span>↗</span></button>
+      <button type="button" data-question="Tell me about your hackathon wins">What have you built? <span>↗</span></button>
+      <button type="button" data-question="What is your tech stack?">What is your tech stack? <span>↗</span></button>
     </div>
   `;
   scroll.appendChild(boot);
@@ -211,19 +227,19 @@ async function main() {
     }
   });
 
-  // Quick-action HUD: tappable buttons that run a command (mobile)
-  const hud = document.getElementById("hud");
-  if (hud) {
-    hud.addEventListener("click", (e) => {
-      const btn = e.target.closest(".hud-btn");
-      if (!btn) return;
-      const cmd = btn.dataset.cmd;
-      if (!cmd) return;
-      input.value = cmd;
-      ghostText.textContent = "";
-      promptForm.requestSubmit();
-    });
-  }
+  document.querySelector(".workspace").addEventListener("click", (e) => {
+    const home = e.target.closest("[data-workspace-home]");
+    if (home) {
+      clearScroll(scroll);
+      renderInitial(scroll);
+      scroll.scrollTop = 0;
+      return;
+    }
+    const button = e.target.closest("[data-cmd], [data-question]");
+    if (!button) return;
+    input.value = button.dataset.cmd || button.dataset.question;
+    promptForm.requestSubmit();
+  });
 
   document.addEventListener("click", (e) => {
     if (
@@ -234,8 +250,6 @@ async function main() {
       return;
     input.focus();
   });
-  input.focus();
-
   // Populate the status-bar visitor count (fail-silent; leaves "online" on error).
   fetchTotals()
     .then(({ count }) => {
@@ -243,31 +257,6 @@ async function main() {
       if (el && count != null) el.textContent = `${count} views`;
     })
     .catch(() => {});
-
-  // First-visit demo: auto-type /help once so newcomers see the terminal react.
-  maybeRunFirstVisitDemo();
-
-  function maybeRunFirstVisitDemo() {
-    if (localStorage.getItem("visited")) return;
-    localStorage.setItem("visited", "1");
-    if (initial.name !== "help") return; // a deep link already ran a command
-    const demo = "/help";
-    let i = 0;
-    function typeNext() {
-      if (input.value !== demo.slice(0, i)) return; // user started typing — abort
-      if (i < demo.length) {
-        input.value = demo.slice(0, i + 1);
-        i++;
-        updateAutosuggest();
-        setTimeout(typeNext, 110);
-      } else {
-        setTimeout(() => {
-          if (input.value === demo) promptForm.requestSubmit();
-        }, 450);
-      }
-    }
-    setTimeout(typeNext, 650);
-  }
 
   async function dispatch(parsed) {
     const result = await registry.dispatch(parsed, ctx);

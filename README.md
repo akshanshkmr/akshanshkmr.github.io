@@ -1,32 +1,26 @@
-# akshanshkmr.github.io
+# Akshansh Kumar — portfolio workspace
 
-A Codex-style interactive terminal portfolio. Visitors explore your experience, run slash commands, and play embedded terminal games. Pure static SPA: no build step, no backend, fast GitHub Pages deploys.
+A static, responsive portfolio designed for GitHub Pages, with an optional server-side AI endpoint. The default chat uses local resume-based answers and works without a model key or backend.
 
-## Features
+## Run locally
 
-- **Interactive Command Surface**: Unified keyboard-driven `/resume` and `/theme` selections.
-- **Direct-Text AI Chat Hook**: Natural language input routes to the chat surface when a runtime Gemini key or future server-side proxy is configured.
-- **Embedded Easter Eggs**: `/dino` (console cactus-runner), `/snake`, `/barrel-roll`, `/matrix`, `/whoami`, `/vim`, `/sudo`.
-- **Keyboard Shortcuts**: Arrow up/down command history, Tab/ArrowRight autocompletion, and `Ctrl+L` to clear.
-- **ATS-Friendly Print Variant**: Clean modern slate PDF download available in `/resume` printing configurations.
+```sh
+python3 -m http.server 8000
+```
 
-## Setup & Local Development
+Open http://localhost:8000. Run `npm test` for the checks (Node.js 18+).
 
-Because this is a modern ES module static application, you must run it through a local HTTP server to bypass browser CORS security restrictions (do not double-click `index.html` to open as `file://`).
+## Deploy the frontend
 
-1. Navigate to the project root:
-   ```bash
-   cd akshanshkmr.github.io
-   ```
-2. Serve locally via Python (built-in on macOS):
-   ```bash
-   python3 -m http.server 8000
-   ```
-3. Open in your browser:
-   ```
-   http://localhost:8000
-   ```
+The existing GitHub Actions workflow publishes the repository to GitHub Pages when changes reach `main`, preserving `https://akshanshkmr.github.io/`. The site reads `resume.md` as its source of portfolio content. Project summaries and navigation are in `app.js`.
 
-## Deploying
+## Optional AI chat on Vercel
 
-Simply commit and push your changes to `main`. The included GitHub Action workflow `.github/workflows/static.yml` automatically builds and deploys the static files to GitHub Pages.
+The frontend is useful without this step. Deploy this repository as a Vercel project and configure the following **server-side** environment variables (never put secrets in `config.js`):
+
+- `GEMINI_API_KEY`: a new Gemini API key. Revoke the key previously embedded in the repository; removing it from source does not revoke it.
+- `UPSTASH_REDIS_REST_URL` and `UPSTASH_REDIS_REST_TOKEN`: REST credentials for an Upstash Redis database. The endpoint requires Redis and fails closed if it is unavailable. It uses an atomic global counter to cap calls at 100 per UTC day, including failed model calls.
+
+The API accepts requests from the GitHub Pages origin and `http://localhost:8000`. Once the endpoint is deployed and tested, set `window.PORTFOLIO_CHAT_API` in `config.js` to its HTTPS URL, such as `https://your-project.vercel.app/api/chat`, and republish GitHub Pages. Do not enable it without checking model-provider billing and quotas. The global cap is a cost ceiling, not user authentication or per-user abuse prevention; add provider-level quotas and platform rate limiting for public production traffic. Origin checks alone are not an access control.
+
+Questions are sent to the configured API and model provider when AI chat is enabled. The endpoint sends the public resume as grounding context, returns plain text, does not retain conversation history, and does not log questions itself. Provider/platform retention policies still apply. No Supabase database is required for this version.

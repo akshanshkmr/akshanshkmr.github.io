@@ -1,0 +1,3 @@
+{
+  "functions": { "api/chat.js": { "includeFiles": "resume.md", "maxDuration": 30 } }
+}

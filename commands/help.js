@@ -7,7 +7,7 @@ const ITEMS = [
      ['/clear', 'wipe the scroll buffer'],
      ['/snake', 'play snake in the console'],
      ['/help', 'list available commands'],
-     ['[text]', 'type any question to chat with AI persona directly'],
+     ['[text]', 'ask about experience, skills, education, or contact'],
 ];
 
 const EGGS = '/sudo     /vim     /matrix     /whoami     /dino     /barrel-roll';
