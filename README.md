@@ -16,7 +16,7 @@ Open http://localhost:8000. Run `npm test` for the checks (Node.js 18+).
 api/                  Vercel chat endpoint
 assets/styles/        Portfolio and print styles
 src/app.js            Page rendering and browser interactions
-src/lib/              Resume parsing, chat fallback, and GitHub stats
+src/lib/              Resume parsing, safe chat formatting, fallback answers, and GitHub stats
 resume.md             Shared content for the site, print view, and AI
 public/               Public social images
 legacy/terminal/      Archived terminal-era code (not used by the live site)
