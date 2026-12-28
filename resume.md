@@ -1,6 +1,6 @@
 ---
 name: Akshansh Kumar
-title: Senior Software Engineer
+title: Lead, Tech
 email: akshanshkmr821@gmail.com
 phone: +91 8800319173
 location: Gurugram, India
@@ -11,7 +11,7 @@ portfolio: akshanshkmr.github.io
 
 # Summary
 
-Senior Software Engineer with 6+ years of experience at D. E. Shaw building high-throughput, high-reliability systems for the firm's global Risk division. Work primarily spans performance attribution, risk limits, reporting, and Risk GenAI initiatives, including natural-language querying over actual risk data for risk analysts. Direct owner of core performance attribution workflows used in hedging and portfolio-risk decisions, with a track record of scaling developer platforms, enterprise AI pipelines, and cross-functional tools in high-stakes financial environments.
+Lead, Tech at D. E. Shaw with 6+ years of software engineering experience building high-throughput, high-reliability systems for the firm's global Risk division. Work primarily spans performance attribution, risk limits, reporting, and Risk GenAI initiatives, including natural-language querying over actual risk data for risk analysts. Direct owner of core performance attribution workflows used in hedging and portfolio-risk decisions, with a track record of scaling developer platforms, enterprise AI pipelines, and cross-functional tools in high-stakes financial environments.
 
 # Skills
 
@@ -23,7 +23,9 @@ Senior Software Engineer with 6+ years of experience at D. E. Shaw building high
 
 # Experience
 
-## Senior Member, Tech | D. E. Shaw India Pvt. Ltd. · Gurugram, India | Aug 2020 – Present
+## Lead, Tech | D. E. Shaw India Pvt. Ltd. · Gurugram, India | Dec 2026 – Present
+
+## Senior Member, Tech | D. E. Shaw India Pvt. Ltd. · Gurugram, India | Dec 2023 – Dec 2026
 
 ### Risk GenAI & Natural-Language Data Access
 Designed and engineered Risk GenAI initiatives that help risk analysts query actual risk data through natural language, alongside internal engineering knowledge discovery. Built RAG-based retrieval over the Risk team's 100k+ LOC codebase using FAISS, semantic search, and private-cloud LLM integrations. Implemented hierarchical query routing that directs questions to relevant modular namespaces rather than a monolithic index, reducing hallucination rates by 45% and improving answer accuracy.
@@ -40,6 +42,20 @@ Built and scaled a centralized operations management and developer metrics platf
 ### Server Performance Tracker
 Developed an active resource monitoring service tracking CPU, memory, and thread utilization across thousands of bare-metal and cloud servers spanning IND/NYC data centers. Designed anomaly detection that highlighted idle system allocations, enabling the Risk engineering division to reclaim 30+ enterprise CPUs and optimize cloud infrastructure spend by 18%.
 
+## Member, Tech | D. E. Shaw India Pvt. Ltd. · Gurugram, India | Jan 2023 – Dec 2023
+
+### CI/CD and scheduler tooling
+Built a CI/CD workflow that runs tests for modified files, and an application for monitoring CPU and memory use of tasks on the internal server grid.
+
+## Senior Tech Associate | D. E. Shaw India Pvt. Ltd. · Hyderabad, India | Dec 2021 – Jan 2023
+
+## Tech Associate | D. E. Shaw India Pvt. Ltd. · Hyderabad, India | Aug 2020 – Dec 2021
+
+### End-to-end testing and operations tooling
+Built a Cypress end-to-end integration test setup that reduced manual testing effort by 80%, and developed a Streamlit application to consolidate operations engineering workflows.
+
+## Intern | AT&T · Noida, India | May 2019 – Jul 2019
+
 # Education
 
 | M.Tech, AI/ML | BITS Pilani | 2025 – Present | (Work-Integrated Learning Program) |
@@ -51,4 +67,5 @@ Developed an active resource monitoring service tracking CPU, memory, and thread
 - 1st Place, D. E. Shaw Firm-wide Hackathon (Out of 100+ competing entries) | 2024
 - 1st Place, D. E. Shaw QTE Hackathon (Excellence in Engineering & QA Tools) | 2021
 - Completed Google Foobar Challenge (Advanced algorithmic coding challenge) | 2022
+- Created a Streamlit link button component that became part of Streamlit as st.link_button
 - Google Bug Hunter Hall of Fame (Secured vulnerabilities in Google core products) | 2019
