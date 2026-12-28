@@ -10,9 +10,23 @@ python3 -m http.server 8000
 
 Open http://localhost:8000. Run `npm test` for the checks (Node.js 18+).
 
+## Project structure
+
+```text
+api/                  Vercel chat endpoint
+assets/styles/        Portfolio and print styles
+src/app.js            Page rendering and browser interactions
+src/lib/              Resume parsing, chat fallback, and GitHub stats
+resume.md             Shared content for the site, print view, and AI
+public/               Public social images
+legacy/terminal/      Archived terminal-era code (not used by the live site)
+tests/                Automated checks
+index.html, config.js GitHub Pages entry point and public configuration
+```
+
 ## Deploy the frontend
 
-The existing GitHub Actions workflow publishes the repository to GitHub Pages when changes reach `main`, preserving `https://akshanshkmr.github.io/`. The site reads `resume.md` as its source of portfolio content. Project summaries and navigation are in `app.js`.
+The existing GitHub Actions workflow publishes the repository to GitHub Pages when changes reach `main`, preserving `https://akshanshkmr.github.io/`. The site reads `resume.md` as its source of portfolio content. Project summaries and navigation are in `src/app.js`.
 
 ## Optional AI chat on Vercel
 

@@ -1,6 +1,6 @@
-import { parseResume, renderResume } from './shell/resume-parser.js?v=20261228e';
-import { answerQuestion } from './commands/chat.js?v=20261228';
-import { fetchGitHubStats } from './github-stats.js?v=20261228j';
+import { parseResume, renderResume } from './lib/resume-parser.js?v=20261228k';
+import { answerQuestion } from './lib/chat-fallback.js?v=20261228k';
+import { fetchGitHubStats } from './lib/github-stats.js?v=20261228k';
 
 const content = document.querySelector('#content');
 const input = document.querySelector('#chat-input');
@@ -154,7 +154,7 @@ async function ask(question){
 }
 
 form.addEventListener('submit',e=>{e.preventDefault();ask(input.value)});
-document.addEventListener('click',e=>{if(e.target.closest('[data-retry-github]'))showGitHubStats(true);const askButton=e.target.closest('[data-ask]');if(askButton)ask(askButton.dataset.ask);if(e.target.closest('[data-clear-chat]')&&!busy){thread=[];render();input.focus();}if(e.target.closest('#print-resume')){const w=window.open('','_blank');if(!w){alert('Allow pop-ups for this site to print your resume.');return;}w.addEventListener('load',()=>w.print(),{once:true});w.document.write(`<!doctype html><html><head><meta charset="utf-8"><title>Akshansh Kumar — Resume</title><link rel="stylesheet" href="${new URL('resume-print.css',location.href)}"></head><body><div class="resume">${renderResume(resume)}</div></body></html>`);w.document.close();}});
+document.addEventListener('click',e=>{if(e.target.closest('[data-retry-github]'))showGitHubStats(true);const askButton=e.target.closest('[data-ask]');if(askButton)ask(askButton.dataset.ask);if(e.target.closest('[data-clear-chat]')&&!busy){thread=[];render();input.focus();}if(e.target.closest('#print-resume')){const w=window.open('','_blank');if(!w){alert('Allow pop-ups for this site to print your resume.');return;}w.addEventListener('load',()=>w.print(),{once:true});w.document.write(`<!doctype html><html><head><meta charset="utf-8"><title>Akshansh Kumar — Resume</title><link rel="stylesheet" href="${new URL('assets/styles/resume-print.css',location.href)}"></head><body><div class="resume">${renderResume(resume)}</div></body></html>`);w.document.close();}});
 function updateThemeLabel(){const dark=document.documentElement.dataset.theme==='dark';themeToggle.setAttribute('aria-label',dark?'Switch to light theme':'Switch to dark theme');themeToggle.setAttribute('title',dark?'Switch to light theme':'Switch to dark theme');}
 updateThemeLabel();
 themeToggle.addEventListener('click',()=>{const next=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=next;updateThemeLabel();try{localStorage.setItem('portfolio-theme',next)}catch{}});

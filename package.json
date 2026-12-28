@@ -2,5 +2,5 @@
   "name": "akshansh-portfolio",
   "private": true,
   "type": "module",
-  "scripts": { "test": "node test_static.mjs" }
+  "scripts": { "test": "node tests/portfolio.test.mjs" }
 }
