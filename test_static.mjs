@@ -3,6 +3,7 @@ import { readFile } from 'node:fs/promises';
 import { parseResume, renderResume } from './shell/resume-parser.js';
 import { answerQuestion } from './commands/chat.js';
 import handler from './api/chat.js';
+import { fetchGitHubStats } from './github-stats.js';
 
 const read = path => readFile(new URL(path, import.meta.url), 'utf8');
 const resume = parseResume(await read('./resume.md'));
@@ -48,4 +49,8 @@ globalThis.fetch=oldFetch;
 for(const key of ['GEMINI_API_KEY','KV_REST_API_URL','KV_REST_API_TOKEN','UPSTASH_REDIS_REST_URL','UPSTASH_REDIS_REST_TOKEN']){
   if(oldEnv[key]===undefined)delete process.env[key];else process.env[key]=oldEnv[key];
 }
+const githubFetch = async url => ({ok:true,json:async()=>url.includes('/repos?')?[{stargazers_count:3},{stargazers_count:5}]:{public_repos:2,followers:7}});
+assert.deepEqual(await fetchGitHubStats('example-user',githubFetch),{repositories:2,stars:8,followers:7});
+await assert.rejects(fetchGitHubStats('bad/name',githubFetch));
+await assert.rejects(fetchGitHubStats('example-user',async()=>({ok:false})));
 console.log('Portfolio checks passed.');

@@ -25,4 +25,4 @@ The API accepts requests from the GitHub Pages origin and `http://localhost:8000
 
 Questions are sent to the configured API and model provider when AI chat is enabled. The endpoint sends the public resume and a limited recent conversation history as grounding context, returns plain text, does not retain conversation history, and does not log questions itself. Provider/platform retention policies still apply. No Supabase database is required for this version.
 
-The LinkedIn business card displays the user-provided screenshot, clipped in the UI; the public image asset itself contains the original full screenshot, including its QR code. The profile avatar uses LinkedIn's signed CDN image URL from `config.js`, which can expire or stop working; initials are displayed if it fails. Refresh that URL when LinkedIn changes or expires it.
+The profile avatar uses LinkedIn's signed CDN image URL from `config.js`, which can expire or stop working; initials are displayed if it fails. Refresh that URL when LinkedIn changes or expires it.
