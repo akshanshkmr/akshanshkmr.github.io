@@ -1,3 +1,2 @@
-// Set this to the HTTPS URL of your deployed /api/chat endpoint to enable AI chat.
-// Leave empty to use the local resume-based answers.
-window.PORTFOLIO_CHAT_API = '';
+// The model key remains on the server. Local answers are used if the API is unavailable.
+window.PORTFOLIO_CHAT_API = 'https://akshansh-portfolio-two.vercel.app/api/chat';

@@ -39,6 +39,8 @@ globalThis.fetch=async (url)=>{
 };
 res=response(); await handler({method:'POST',headers:{origin:'https://akshanshkmr.github.io'},body:{question:'Tell me about GenAI'}},res);
 assert.equal(res.code,200); assert.equal(res.body.answer,'A grounded answer.'); assert.equal(calls,2);
+assert.doesNotMatch(await read('./resume-print.css'), /height:\s*297mm|overflow:\s*hidden/);
+assert.match(await read('./app.js'), /Impact in numbers/);
 globalThis.fetch=oldFetch;
 for(const key of ['GEMINI_API_KEY','KV_REST_API_URL','KV_REST_API_TOKEN','UPSTASH_REDIS_REST_URL','UPSTASH_REDIS_REST_TOKEN']){
   if(oldEnv[key]===undefined)delete process.env[key];else process.env[key]=oldEnv[key];
