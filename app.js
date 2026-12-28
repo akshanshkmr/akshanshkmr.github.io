@@ -1,4 +1,4 @@
-import { parseResume, renderResume } from './shell/resume-parser.js';
+import { parseResume, renderResume } from './shell/resume-parser.js?v=20261228e';
 import { answerQuestion } from './commands/chat.js?v=20261228';
 
 const content = document.querySelector('#content');

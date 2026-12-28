@@ -114,35 +114,24 @@ function renderSkills(content) {
 }
 
 function renderExperience(content) {
-     const jobs = parseExperience(content);
-     const html = jobs
-          .map(
-               (j) => `
-               <article class="r-job">
-                    <div class="r-job-head">
-                         <h3>${escapeHtml(j.role)}</h3>
-                         <span class="r-date">${escapeHtml(j.date)}</span>
-                    </div>
-                    ${j.company ? `<div class="r-company">${escapeHtml(j.company)}</div>` : ''}
-                    <div class="r-projects">
-                         ${j.projects
-                              .map(
-                                   (p) => `
-                              <article class="r-proj">
-                                   <h4>${escapeHtml(p.title)}</h4>
-                                   <p>${boldify(p.desc)}</p>
-                              </article>`,
-                              )
-                              .join('')}
-                    </div>
-               </article>`,
-          )
-          .join('');
-     return `
-          <section class="r-section">
-               <h2>Experience</h2>
-               ${html}
-          </section>`;
+     // Group substantive work by employer without printing a role-by-role timeline.
+     const groups = new Map();
+     for (const job of parseExperience(content)) {
+          if (!job.projects.length) continue;
+          const employer = job.company.split(' · ')[0] || 'Experience';
+          if (!groups.has(employer)) groups.set(employer, []);
+          groups.get(employer).push(...job.projects);
+     }
+     const html = [...groups].map(([employer, projects]) => `
+          <article class="r-job">
+               <div class="r-job-head"><h3>${escapeHtml(employer)}</h3></div>
+               <div class="r-projects">${projects.map((p) => `
+                    <article class="r-proj">
+                         <h4>${escapeHtml(p.title)}</h4>
+                         <p>${boldify(p.desc)}</p>
+                    </article>`).join('')}</div>
+          </article>`).join('');
+     return `<section class="r-section"><h2>Experience</h2>${html}</section>`;
 }
 
 function renderEducation(content) {

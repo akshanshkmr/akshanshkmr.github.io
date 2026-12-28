@@ -1,11 +1,14 @@
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
-import { parseResume } from './shell/resume-parser.js';
+import { parseResume, renderResume } from './shell/resume-parser.js';
 import { answerQuestion } from './commands/chat.js';
 import handler from './api/chat.js';
 
 const read = path => readFile(new URL(path, import.meta.url), 'utf8');
 const resume = parseResume(await read('./resume.md'));
+const printed = renderResume(resume);
+assert.match(printed, /Risk GenAI &amp; Natural-Language Data Access/);
+assert.doesNotMatch(printed, /Senior Member, Tech|Tech Associate|Jan 2023/);
 assert.match(answerQuestion('Tell me about GenAI', resume).answer, /FAISS/);
 assert.match(answerQuestion('What is your tech stack?', resume).answer, /Python/);
 assert.equal(answerQuestion('What is the weather?', resume), null);
